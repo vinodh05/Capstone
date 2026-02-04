@@ -1,0 +1,23 @@
+---
+
+- name: Installing and Configuring Web Server on target node
+  hosts:
+  - target
+  tasks:
+  - name: Installing Apache Web Server
+    yum:
+      update_cache: yes
+      name: httpd
+      state: latest
+
+  - name: Copying the index.html file
+    copy:
+      src: index.html
+      dest: /var/www/html/index.html
+
+  - name: Start the service
+    service:
+      name: httpd
+      state: started
+      enabled: yes
+
